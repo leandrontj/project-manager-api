@@ -1,5 +1,7 @@
-import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { Logger, Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
+import type { Connection } from 'mongoose';
 import { AppController } from './app.controller';
 
 @Module({
@@ -7,7 +9,26 @@ import { AppController } from './app.controller';
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+
+    MongooseModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        uri: configService.getOrThrow<string>('MONGODB_URI'),
+
+        onConnectionCreate: (connection: Connection) => {
+          connection.once('open', () => {
+            Logger.log(
+              `Connected to MongoDB database: ${connection.name}`,
+              'Database',
+            );
+          });
+
+          return connection;
+        },
+      }),
+    }),
   ],
+
   controllers: [AppController],
   providers: [],
 })
