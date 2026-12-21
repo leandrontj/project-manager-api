@@ -85,4 +85,19 @@ export class UsersService {
       throw error;
     }
   }
+  async assertExist(ids: string[]): Promise<void> {
+    const uniqueIds = [...new Set(ids.map((id) => id.toLowerCase()))];
+
+    const count = await this.userModel
+      .countDocuments({
+        _id: { $in: uniqueIds },
+      })
+      .exec();
+
+    if (count !== uniqueIds.length) {
+      throw new NotFoundException(
+        'O criador ou um participante não foi encontrado.',
+      );
+    }
+  }
 }
