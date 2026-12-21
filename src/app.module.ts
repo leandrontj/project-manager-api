@@ -1,4 +1,5 @@
 import { Logger, Module, ValidationPipe } from '@nestjs/common';
+import { TasksModule } from './tasks/tasks.module';
 import { APP_PIPE } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -31,6 +32,7 @@ import { UsersModule } from './users/users.module';
     }),
 
     UsersModule,
+    TasksModule,
   ],
 
   controllers: [AppController],
