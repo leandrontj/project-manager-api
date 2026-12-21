@@ -1,8 +1,11 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
+  NotFoundException,
 } from '@nestjs/common';
 
+import { UpdateUserDto } from './dto/update-user.dto';
 import { InjectModel } from '@nestjs/mongoose';
 import type { Model } from 'mongoose';
 
@@ -22,14 +25,8 @@ export class UsersService {
 
       return user;
     } catch (error) {
-      if (
-        error instanceof Error &&
-        'code' in error &&
-        error.code === 11000
-      ) {
-        throw new ConflictException(
-          'Este e-mail já está cadastrado.',
-        );
+      if (error instanceof Error && 'code' in error && error.code === 11000) {
+        throw new ConflictException('Este e-mail já está cadastrado.');
       }
 
       throw error;
@@ -38,5 +35,54 @@ export class UsersService {
 
   async findAll() {
     return this.userModel.find().exec();
+  }
+  async findOne(id: string) {
+    const user = await this.userModel.findById(id).exec();
+
+    if (!user) {
+      throw new NotFoundException('Usuário não encontrado.');
+    }
+
+    return user;
+  }
+  async update(id: string, updateUserDto: UpdateUserDto) {
+    if (
+      updateUserDto.name === undefined &&
+      updateUserDto.email === undefined &&
+      updateUserDto.photoUrl === undefined
+    ) {
+      throw new BadRequestException(
+        'Envie pelo menos um campo para atualizar.',
+      );
+    }
+
+    const user = await this.findOne(id);
+
+    if (updateUserDto.name !== undefined) {
+      user.name = updateUserDto.name;
+    }
+
+    if (updateUserDto.email !== undefined) {
+      user.email = updateUserDto.email;
+    }
+
+    if (updateUserDto.photoUrl !== undefined) {
+      user.photoUrl = updateUserDto.photoUrl;
+    }
+
+    try {
+      return await user.save();
+    } catch (error) {
+      if (
+        error &&
+        typeof error === 'object' &&
+        'code' in error &&
+        error.code === 11000
+      ) {
+        throw new ConflictException('Este e-mail já está cadastrado.');
+      }
+
+      throw error;
+    }
   }
 }
