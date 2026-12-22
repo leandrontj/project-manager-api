@@ -1,132 +1,377 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Project Manager API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST desenvolvida para gerenciamento de usuários e tarefas
+de um quadro Kanban, utilizando NestJS, TypeScript e MongoDB.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+A aplicação permite organizar atividades, associar participantes,
+acompanhar o progresso das tarefas e movimentá-las entre as
+colunas de um quadro Kanban.
 
-## Description
+## Tecnologias utilizadas
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+| Tecnologia | Finalidade |
+|---|---|
+| Node.js | Ambiente de execução |
+| TypeScript | Linguagem de programação |
+| NestJS | Framework backend |
+| MongoDB | Banco de dados NoSQL |
+| Mongoose | Modelagem e comunicação com o banco |
+| Docker | Containerização da aplicação |
+| Docker Compose | Gerenciamento dos serviços |
+| Class Validator | Validação dos dados |
+| Class Transformer | Transformação dos dados |
+| Jest | Testes automatizados |
+| Supertest | Testes de integração HTTP |
+| Postman | Testes e documentação das requisições |
 
-## Project setup
+## Funcionalidades
+
+### Usuários
+
+- Cadastro de usuários.
+- Listagem de usuários cadastrados.
+- Consulta individual por identificador.
+- Atualização parcial de informações.
+- Validação de endereço de e-mail.
+- Prevenção de e-mails duplicados.
+- Cadastro opcional de URL de foto de perfil.
+
+### Tarefas
+
+- Cadastro de tarefas.
+- Listagem de tarefas.
+- Consulta individual por identificador.
+- Atualização parcial de informações.
+- Exclusão de tarefas.
+- Movimentação entre colunas do Kanban.
+- Atualização percentual de progresso.
+- Associação de participantes.
+- Identificação do responsável pela criação.
+
+## Regras de negócio
+
+- Toda tarefa deve possuir um criador cadastrado.
+- Toda tarefa deve possuir pelo menos um participante.
+- Os participantes devem existir no banco de dados.
+- Participantes duplicados não são permitidos.
+- O progresso deve estar entre 0% e 100%.
+- A data de término deve ser igual ou posterior à data de início.
+- O criador original da tarefa não pode ser alterado.
+- O endereço de e-mail de cada usuário deve ser único.
+- Os dados recebidos são validados antes da persistência.
+
+### Status disponíveis
+
+| Status | Descrição |
+|---|---|
+| To Do | A fazer |
+| In Progress | Em andamento |
+| Done | Concluído |
+
+### Prioridades disponíveis
+
+| Prioridade | Descrição |
+|---|---|
+| Low | Baixa |
+| Medium | Média |
+| High | Alta |
+
+O status e o percentual de progresso podem ser atualizados
+individualmente ou em uma mesma requisição.
+
+## Arquitetura
+
+A aplicação utiliza a arquitetura modular do NestJS,
+com separação de responsabilidades entre os componentes.
+
+| Componente | Responsabilidade |
+|---|---|
+| Controllers | Receber e direcionar requisições HTTP |
+| Services | Implementar as regras de negócio |
+| DTOs | Definir e validar os dados de entrada |
+| Schemas | Definir a estrutura dos documentos do MongoDB |
+| Modules | Organizar os componentes e suas dependências |
+
+## Como executar o projeto
+
+### Pré-requisitos
+
+- Git
+- Docker
+- Docker Compose
+
+### 1. Clonar o repositório
 
 ```bash
-$ npm install
+git clone https://github.com/leandrontj/project-manager-api.git
 ```
 
-## Compile and run the project
+### 2. Acessar o diretório
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+cd project-manager-api
 ```
 
-## Run tests
+### 3. Executar a aplicação
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+docker compose up -d --build --wait
 ```
 
-## Deployment
+O Docker Compose iniciará automaticamente os serviços
+da API NestJS e do MongoDB.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### 4. Verificar os serviços
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+docker compose ps
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Os dois serviços deverão apresentar o estado `healthy`.
 
-## Observability
+A aplicação estará disponível em:
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+http://localhost:3000
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+### 5. Encerrar a aplicação
 
 ```bash
-$ npx @nestjs/observe link
+docker compose down
 ```
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+Os registros permanecerão armazenados no volume do MongoDB.
 
-Or do it by hand:
+## Execução em ambiente de desenvolvimento
+
+Para executar a API diretamente no computador, utilize
+Node.js 24 e npm.
+
+Caso a API do Docker esteja em execução, libere a porta 3000.
 
 ```bash
-$ npm install @nestjs/observe
+docker compose stop api
 ```
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+Inicie o banco de dados.
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+```bash
+docker compose up -d --wait mongodb
+```
 
-## Resources
+Instale as dependências.
 
-Check out a few resources that may come in handy when working with NestJS:
+```bash
+npm ci
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Crie o arquivo `.env` utilizando `.env.example` como modelo.
 
-## Support
+```env
+PORT=3000
+MONGODB_URI=mongodb://127.0.0.1:27017/project_manager
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Inicie a aplicação.
 
-## Stay in touch
+```bash
+npm run start:dev
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+O Docker Compose possui sua própria configuração de conexão
+entre os serviços.
 
-## License
+## Endpoints
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### Aplicação
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/` | Consultar o estado da API |
+
+### Usuários
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/users` | Cadastrar usuário |
+| GET | `/users` | Listar usuários |
+| GET | `/users/:id` | Consultar usuário |
+| PATCH | `/users/:id` | Atualizar usuário |
+
+### Tarefas
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/tasks` | Cadastrar tarefa |
+| GET | `/tasks` | Listar tarefas |
+| GET | `/tasks/:id` | Consultar tarefa |
+| PATCH | `/tasks/:id` | Atualizar tarefa |
+| PATCH | `/tasks/:id/status` | Alterar status |
+| PATCH | `/tasks/:id/progress` | Atualizar progresso |
+| PATCH | `/tasks/:id/participants` | Alterar participantes |
+| DELETE | `/tasks/:id` | Excluir tarefa |
+
+## Exemplos de requisições
+
+As requisições com corpo devem utilizar o formato JSON.
+
+### Cadastrar usuário
+
+`POST /users`
+
+```json
+{
+  "name": "Leandro Silva",
+  "email": "leandro@example.com",
+  "photoUrl": "https://example.com/avatar.jpg"
+}
+```
+
+### Atualizar usuário
+
+`PATCH /users/:id`
+
+```json
+{
+  "name": "Leandro Santos"
+}
+```
+
+### Criar tarefa
+
+`POST /tasks`
+
+Substitua os identificadores pelos IDs dos usuários
+cadastrados anteriormente.
+
+```json
+{
+  "title": "Desenvolver API",
+  "description": "Implementar funcionalidades do Kanban",
+  "status": "To Do",
+  "priority": "High",
+  "progress": 0,
+  "createdBy": "ID_DO_USUARIO",
+  "participants": [
+    "ID_DO_USUARIO"
+  ],
+  "startDate": "2026-12-21",
+  "endDate": "2026-12-30"
+}
+```
+
+### Alterar status
+
+`PATCH /tasks/:id/status`
+
+```json
+{
+  "status": "In Progress"
+}
+```
+
+### Atualizar progresso
+
+`PATCH /tasks/:id/progress`
+
+```json
+{
+  "progress": 75
+}
+```
+
+### Atualizar participantes
+
+`PATCH /tasks/:id/participants`
+
+```json
+{
+  "participants": [
+    "ID_DO_USUARIO_1",
+    "ID_DO_USUARIO_2"
+  ]
+}
+```
+
+A atualização dos participantes substitui a lista anterior.
+
+## Códigos de resposta HTTP
+
+| Código | Significado |
+|---|---|
+| 200 | Requisição realizada com sucesso |
+| 201 | Recurso criado |
+| 204 | Recurso excluído |
+| 400 | Dados inválidos |
+| 404 | Recurso não encontrado |
+| 409 | Conflito de dados |
+
+## Testes automatizados
+
+Para executar os testes, mantenha o MongoDB disponível,
+as dependências locais instaladas e o arquivo `.env`
+configurado.
+
+### Testes unitários
+
+```bash
+npm test -- --runInBand
+```
+
+### Testes de integração
+
+```bash
+npm run test:e2e -- --runInBand
+```
+
+Os testes de integração do Kanban utilizam o banco
+`project_manager_test`, com limpeza dos registros gerados
+durante sua execução.
+
+### Compilação
+
+```bash
+npm run build
+```
+
+### Análise estática de código
+
+```bash
+npm run lint
+```
+
+## Postman
+
+O projeto disponibiliza uma coleção com 19 requisições
+para verificar as funcionalidades da API.
+
+[Importar coleção do Postman](docs/Project_Manager.postman_collection.json)
+
+Com a aplicação em funcionamento, importe a coleção
+e execute as requisições em ordem numérica.
+
+A coleção armazena automaticamente os identificadores
+utilizados nas requisições seguintes.
+
+## Organização do projeto
+
+| Diretório | Responsabilidade |
+|---|---|
+| `src/common` | Validações compartilhadas |
+| `src/users` | Gerenciamento de usuários |
+| `src/tasks` | Gerenciamento de tarefas |
+| `test` | Testes de integração |
+| `docs` | Documentação complementar |
+
+## Considerações
+
+A aplicação foi desenvolvida para execução local,
+sem autenticação, conforme o escopo desta versão.
+
+As portas dos serviços estão disponíveis apenas
+na interface local do computador.
+
+## Autor
+
+**Leandro Silva**
+
+[GitHub](https://github.com/leandrontj)
