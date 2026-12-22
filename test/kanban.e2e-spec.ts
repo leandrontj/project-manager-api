@@ -116,6 +116,13 @@ describe('Project Manager - integração com o MongoDB', () => {
     endDate: '2027-01-15',
   });
 
+  it('retorna o status da API', async () => {
+    await api.get('/').expect(200).expect({
+      name: 'Project Manager API',
+      status: 'ok',
+    });
+  });
+
   describe('Usuarios', () => {
     it('lista, consulta e atualiza usuários', async () => {
       const list = await api.get('/users').expect(200);
