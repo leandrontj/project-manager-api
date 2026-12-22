@@ -64,8 +64,7 @@ export class Task {
     ],
     required: true,
     validate: (ids: Types.ObjectId[]) =>
-      ids.length > 0 &&
-      new Set(ids.map(String)).size === ids.length,
+      ids.length > 0 && new Set(ids.map(String)).size === ids.length,
   })
   participants!: Types.ObjectId[];
 

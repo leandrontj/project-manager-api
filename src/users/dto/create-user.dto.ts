@@ -1,10 +1,4 @@
-import {
-  IsEmail,
-  IsOptional,
-  IsString,
-  IsUrl,
-  Matches,
-} from 'class-validator';
+import { IsEmail, IsOptional, IsString, IsUrl, Matches } from 'class-validator';
 
 export class CreateUserDto {
   @IsString()
@@ -13,9 +7,12 @@ export class CreateUserDto {
   })
   name!: string;
 
-  @IsEmail({}, {
-    message: 'Informe um e-mail válido.',
-  })
+  @IsEmail(
+    {},
+    {
+      message: 'Informe um e-mail válido.',
+    },
+  )
   email!: string;
 
   @IsOptional()

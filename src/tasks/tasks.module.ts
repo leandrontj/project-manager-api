@@ -3,10 +3,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 import { UsersModule } from '../users/users.module';
 
-import {
-  Task,
-  TaskSchema,
-} from './schemas/task.schema';
+import { Task, TaskSchema } from './schemas/task.schema';
 
 import { TasksController } from './tasks.controller';
 import { TasksService } from './tasks.service';

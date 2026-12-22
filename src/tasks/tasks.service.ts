@@ -51,10 +51,7 @@ export class TasksService {
 
     this.checkDates(startDate, endDate);
 
-    await this.users.assertExist([
-      dto.createdBy,
-      ...dto.participants,
-    ]);
+    await this.users.assertExist([dto.createdBy, ...dto.participants]);
 
     const task = await this.tasks.create({
       title: dto.title,
@@ -63,9 +60,7 @@ export class TasksService {
       status: dto.status,
       progress: dto.progress,
       createdBy: new Types.ObjectId(dto.createdBy),
-      participants: dto.participants.map(
-        (id) => new Types.ObjectId(id),
-      ),
+      participants: dto.participants.map((id) => new Types.ObjectId(id)),
       startDate,
       endDate,
     });
@@ -74,37 +69,21 @@ export class TasksService {
   }
 
   async findAll(): Promise<TaskDocument[]> {
-    return this.tasks
-      .find()
-      .sort({ createdAt: -1 })
-      .populate(people)
-      .exec();
+    return this.tasks.find().sort({ createdAt: -1 }).populate(people).exec();
   }
 
   async findOne(id: string): Promise<TaskDocument> {
-    const task = await this.tasks
-      .findById(id)
-      .populate(people)
-      .exec();
+    const task = await this.tasks.findById(id).populate(people).exec();
 
     if (!task) {
-      throw new NotFoundException(
-        'Tarefa não encontrada.',
-      );
+      throw new NotFoundException('Tarefa não encontrada.');
     }
 
     return task;
   }
 
-  async update(
-    id: string,
-    dto: UpdateTaskDto,
-  ): Promise<TaskDocument> {
-    if (
-      Object.values(dto).every(
-        (value) => value === undefined,
-      )
-    ) {
+  async update(id: string, dto: UpdateTaskDto): Promise<TaskDocument> {
+    if (Object.values(dto).every((value) => value === undefined)) {
       throw new BadRequestException(
         'Envie pelo menos um campo para atualizar.',
       );
@@ -113,9 +92,7 @@ export class TasksService {
     const task = await this.tasks.findById(id).exec();
 
     if (!task) {
-      throw new NotFoundException(
-        'Tarefa não encontrada.',
-      );
+      throw new NotFoundException('Tarefa não encontrada.');
     }
 
     if (dto.startDate !== undefined) {
@@ -159,10 +136,7 @@ export class TasksService {
     try {
       await task.save();
     } catch (error) {
-      if (
-        error instanceof Error &&
-        error.name === 'VersionError'
-      ) {
+      if (error instanceof Error && error.name === 'VersionError') {
         throw new ConflictException(
           'A tarefa mudou. Consulte a versão atual e tente de novo.',
         );
@@ -175,14 +149,10 @@ export class TasksService {
   }
 
   async remove(id: string): Promise<void> {
-    const deleted = await this.tasks
-      .findByIdAndDelete(id)
-      .exec();
+    const deleted = await this.tasks.findByIdAndDelete(id).exec();
 
     if (!deleted) {
-      throw new NotFoundException(
-        'Tarefa não encontrada.',
-      );
+      throw new NotFoundException('Tarefa não encontrada.');
     }
   }
 }

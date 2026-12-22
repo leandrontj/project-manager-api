@@ -1,8 +1,4 @@
-import {
-  OmitType,
-  PartialType,
-  PickType,
-} from '@nestjs/mapped-types';
+import { OmitType, PartialType, PickType } from '@nestjs/mapped-types';
 
 import { CreateTaskDto } from './create-task.dto';
 
@@ -13,17 +9,12 @@ export class UpdateTaskDto extends PartialType(
   },
 ) {}
 
-export class StatusDto extends PickType(
-  CreateTaskDto,
-  ['status'] as const,
-) {}
+export class StatusDto extends PickType(CreateTaskDto, ['status'] as const) {}
 
-export class ProgressDto extends PickType(
-  CreateTaskDto,
-  ['progress'] as const,
-) {}
+export class ProgressDto extends PickType(CreateTaskDto, [
+  'progress',
+] as const) {}
 
-export class ParticipantsDto extends PickType(
-  CreateTaskDto,
-  ['participants'] as const,
-) {}
+export class ParticipantsDto extends PickType(CreateTaskDto, [
+  'participants',
+] as const) {}

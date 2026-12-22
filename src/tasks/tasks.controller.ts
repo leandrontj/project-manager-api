@@ -25,9 +25,7 @@ import { TasksService } from './tasks.service';
 
 @Controller('tasks')
 export class TasksController {
-  constructor(
-    private readonly tasks: TasksService,
-  ) {}
+  constructor(private readonly tasks: TasksService) {}
 
   @Post()
   create(@Body() dto: CreateTaskDto) {
@@ -45,26 +43,17 @@ export class TasksController {
   }
 
   @Patch(':id')
-  update(
-    @Param() params: IdParamDto,
-    @Body() dto: UpdateTaskDto,
-  ) {
+  update(@Param() params: IdParamDto, @Body() dto: UpdateTaskDto) {
     return this.tasks.update(params.id, dto);
   }
 
   @Patch(':id/status')
-  changeStatus(
-    @Param() params: IdParamDto,
-    @Body() dto: StatusDto,
-  ) {
+  changeStatus(@Param() params: IdParamDto, @Body() dto: StatusDto) {
     return this.tasks.update(params.id, dto);
   }
 
   @Patch(':id/progress')
-  changeProgress(
-    @Param() params: IdParamDto,
-    @Body() dto: ProgressDto,
-  ) {
+  changeProgress(@Param() params: IdParamDto, @Body() dto: ProgressDto) {
     return this.tasks.update(params.id, dto);
   }
 
