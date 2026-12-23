@@ -6,6 +6,9 @@ import { TaskPriority, TaskStatus } from '../task.enums';
 
 export type TaskDocument = HydratedDocument<Task>;
 
+function formatDateOnly(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
 @Schema({
   timestamps: true,
   optimisticConcurrency: true,
@@ -68,16 +71,10 @@ export class Task {
   })
   participants!: Types.ObjectId[];
 
-  @Prop({
-    type: Date,
-    required: true,
-  })
+  @Prop({ type: Date, required: true, transform: formatDateOnly })
   startDate!: Date;
 
-  @Prop({
-    type: Date,
-    required: true,
-  })
+  @Prop({ type: Date, required: true, transform: formatDateOnly })
   endDate!: Date;
 }
 

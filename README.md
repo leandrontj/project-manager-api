@@ -55,6 +55,8 @@ colunas de um quadro Kanban.
 - Os participantes devem existir no banco de dados.
 - Participantes duplicados não são permitidos.
 - O progresso deve estar entre 0% e 100%.
+- `startDate` e `endDate` usam o formato `AAAA-MM-DD` nas requisições e respostas.
+- `createdAt` e `updatedAt` incluem data e hora em UTC.
 - A data de término deve ser igual ou posterior à data de início.
 - O criador original da tarefa não pode ser alterado.
 - O endereço de e-mail de cada usuário deve ser único.

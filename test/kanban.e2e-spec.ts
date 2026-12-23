@@ -220,6 +220,34 @@ describe('Project Manager - integração com o MongoDB', () => {
   });
 
   describe('Tarefas', () => {
+    it('permite reenviar no PATCH as datas recebidas no GET', async () => {
+      const dates = { startDate: '2028-02-29', endDate: '2028-03-01' };
+      const created = await api
+        .post('/tasks')
+        .send({ ...validTask(), ...dates })
+        .expect(201);
+
+      const { _id } = created.body as { _id: string };
+      const path = '/tasks/' + _id;
+      expect(created.body).toMatchObject(dates);
+
+      const list = await api.get('/tasks').expect(200);
+      expect(list.body).toContainEqual(
+        expect.objectContaining({ _id, ...dates }),
+      );
+
+      const read = await api.get(path).expect(200);
+      expect(read.body).toMatchObject(dates);
+      const { startDate, endDate } = read.body as typeof dates;
+
+      const updated = await api
+        .patch(path)
+        .send({ startDate, endDate })
+        .expect(200);
+
+      expect(updated.body).toMatchObject(dates);
+      await api.delete(path).expect(204);
+    });
     it('diferencia ID de tarefa inválido de um ID que não existe', async () => {
       await api.get('/tasks/abc').expect(400);
 
@@ -409,7 +437,7 @@ describe('Project Manager - integração com o MongoDB', () => {
         createdBy: { _id: creator },
         status: 'To Do',
         progress: 0,
-        endDate: '2027-01-15T00:00:00.000Z',
+        endDate: '2027-01-15',
         title: 'Revisar relatório',
       });
 
